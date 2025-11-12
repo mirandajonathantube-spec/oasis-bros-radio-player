@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Oasis Bros - Reproductor Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5), 0 0 40px rgba(118, 75, 162, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.8), 0 0 60px rgba(118, 75, 162, 0.5); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 8px; }
+            50% { height: 24px; }
+        }
+
+        .container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            animation: glow 3s infinite;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .title {
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            color: #e0e0e0;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #00ff88;
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .vinyl-disc {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #1a1a1a 0%, #3a3a3a 100%);
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+            border: 3px solid #00ff88;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+            animation: spin 4s linear infinite;
+        }
+
+        .vinyl-center {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .label {
+            color: #e0e0e0;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+
+        .song-title {
+            color: #00ff88;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0;
+            min-height: 30px;
+        }
+
+        .equalizer {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 25px 0;
+            height: 25px;
+            align-items: flex-end;
+        }
+
+        .bar {
+            width: 5px;
+            background: linear-gradient(to top, #00ff88, #667eea);
+            border-radius: 3px;
+            animation: wave 0.7s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+        .bar:nth-child(6) { animation-delay: 0.3s; }
+        .bar:nth-child(7) { animation-delay: 0.2s; }
+        .bar:nth-child(8) { animation-delay: 0.1s; }
+
+        audio {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            border-radius: 50px;
+            display: block;
+        }
+
+        .footer {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎵 Radio Oasis Bros</h1>
+        <p class="subtitle">Tu Música 24/7 En Vivo</p>
+
+        <div class="card">
+            <div class="status-badge">🔴 EN VIVO</div>
+
+            <div class="vinyl-disc">
+                <div class="vinyl-center"></div>
+            </div>
+
+            <div class="label">Ahora Suena:</div>
+            <div class="song-title" id="songTitle">Radio Oasis Bros</div>
+
+            <div class="equalizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+            <audio id="radioPlayer" controls>
+                <source src="https://uk7freenew.listen2myradio.com/live.mp3?typeportmount=s1_22951_stream_817111415" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="footer">📻 Transmitiendo 24/7 desde Oasis Bros</div>
+    </div>
+
+    <script>
+        const url = "https://uk7freenew.listen2myradio.com/status-json.xsl";
+        async function actualizarCancion() {
+            try {
+                const resp = await fetch(url + "?nocache=" + Date.now());
+                const data = await resp.json();
+                let song = "";
+                if (data.icestats && data.icestats.source) {
+                    const src = Array.isArray(data.icestats.source) ? data.icestats.source[0] : data.icestats.source;
+                    song = src.title || src.artist || src.song || "";
+                }
+                document.getElementById("songTitle").textContent = song || "Radio Oasis Bros";
+            } catch (err) {
+                document.getElementById("songTitle").textContent = "Radio Oasis Bros";
+            }
+        }
+        actualizarCancion();
+        setInterval(actualizarCancion, 15000);
+    </script>
+</body>
+</html>
